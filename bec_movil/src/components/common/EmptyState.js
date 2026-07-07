@@ -1,13 +1,13 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Inbox } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 
-export default function EmptyState({ icon = 'file-tray-outline', title, subtitle }) {
+export default function EmptyState({ icon: Icon = Inbox, title, subtitle }) {
   const { colors, spacing, typography } = useAppTheme();
 
   return (
     <View style={[styles.wrap, { paddingVertical: spacing.xl }]}>
-      <Ionicons name={icon} size={40} color={colors.textSecondary} />
+      <Icon size={40} color={colors.textSecondary} />
       <Text style={[typography.h3, { color: colors.text, marginTop: spacing.sm, textAlign: 'center' }]}>
         {title}
       </Text>

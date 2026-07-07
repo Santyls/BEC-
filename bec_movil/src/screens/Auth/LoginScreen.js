@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Text, ScrollView, Pressable, KeyboardAvoidingView, Platform, Alert, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Globe } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { isValidEmail, isEmpty } from '../../utils/validators';
@@ -45,7 +45,7 @@ export default function LoginScreen({ navigation }) {
         >
           <View style={styles.logoWrap}>
             <View style={[styles.logoBadge, { backgroundColor: colors.primary }]}>
-              <Ionicons name="earth" size={30} color={colors.textOnPrimary} />
+              <Globe size={30} color={colors.textOnPrimary} />
             </View>
             <Text style={[typography.h2, { color: colors.primary, marginTop: spacing.xs }]}>BEC</Text>
           </View>
@@ -87,7 +87,7 @@ export default function LoginScreen({ navigation }) {
               Alert.alert('Recuperar contraseña', 'Esta función estará disponible próximamente.')
             }
           >
-            <Text style={[typography.small, { color: colors.primary, fontWeight: '600' }]}>
+            <Text style={[typography.button, { color: colors.accent }]}>
               ¿Olvidaste tu contraseña?
             </Text>
           </Pressable>
@@ -105,7 +105,7 @@ export default function LoginScreen({ navigation }) {
               ¿Aún no tienes cuenta?{' '}
             </Text>
             <Pressable onPress={() => navigation.navigate('Register')}>
-              <Text style={[typography.small, { color: colors.primary, fontWeight: '700' }]}>
+              <Text style={[typography.button, { color: colors.accent }]}>
                 Sé parte de esta comunidad y regístrate
               </Text>
             </Pressable>

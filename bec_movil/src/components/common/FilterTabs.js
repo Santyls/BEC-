@@ -16,15 +16,15 @@ export default function FilterTabs({ options, value, onChange }) {
               styles.pill,
               {
                 borderRadius: radius.pill,
-                backgroundColor: selected ? colors.primary : colors.surfaceAlt,
-                borderColor: selected ? colors.primary : colors.border,
+                backgroundColor: selected ? colors.accent : colors.surfaceAlt,
+                borderColor: selected ? colors.accent : colors.border,
               },
             ]}
           >
             <Text
               style={[
-                typography.small,
-                { color: selected ? colors.textOnPrimary : colors.textSecondary, fontWeight: '600' },
+                typography.button,
+                { color: selected ? colors.textOnPrimary : colors.textSecondary },
               ]}
             >
               {option}

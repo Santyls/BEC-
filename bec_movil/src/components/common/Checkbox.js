@@ -1,5 +1,5 @@
 import { Pressable, View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Check } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 
 export default function Checkbox({ checked, onToggle, children }) {
@@ -12,13 +12,13 @@ export default function Checkbox({ checked, onToggle, children }) {
           styles.box,
           {
             borderRadius: radius.sm - 2,
-            borderColor: checked ? colors.primary : colors.border,
-            backgroundColor: checked ? colors.primary : 'transparent',
+            borderColor: checked ? colors.accent : colors.border,
+            backgroundColor: checked ? colors.accent : 'transparent',
             marginRight: spacing.sm,
           },
         ]}
       >
-        {checked ? <Ionicons name="checkmark" size={14} color={colors.textOnPrimary} /> : null}
+        {checked ? <Check size={14} color={colors.textOnPrimary} /> : null}
       </View>
       <Text style={[typography.small, { color: colors.text, flex: 1 }]}>{children}</Text>
     </Pressable>

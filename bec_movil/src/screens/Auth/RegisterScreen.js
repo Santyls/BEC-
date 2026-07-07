@@ -121,7 +121,7 @@ export default function RegisterScreen({ navigation }) {
             </Text>
           ) : null}
           <Pressable onPress={() => setTermsVisible(true)} style={{ marginTop: spacing.xs, marginBottom: spacing.md }}>
-            <Text style={[typography.small, { color: colors.primary, fontWeight: '600', textDecorationLine: 'underline' }]}>
+            <Text style={[typography.button, { color: colors.accent, textDecorationLine: 'underline' }]}>
               Ver términos y condiciones
             </Text>
           </Pressable>
@@ -137,7 +137,7 @@ export default function RegisterScreen({ navigation }) {
           <View style={styles.footerRow}>
             <Text style={[typography.small, { color: colors.textSecondary }]}>¿Ya tienes cuenta? </Text>
             <Pressable onPress={() => navigation.navigate('Login')}>
-              <Text style={[typography.small, { color: colors.primary, fontWeight: '700' }]}>
+              <Text style={[typography.button, { color: colors.accent }]}>
                 Inicia sesión
               </Text>
             </Pressable>

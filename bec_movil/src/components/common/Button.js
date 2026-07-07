@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { Pressable, Text, View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 
 export default function Button({
@@ -7,6 +7,7 @@ export default function Button({
   variant = 'primary',
   disabled = false,
   loading = false,
+  icon: Icon,
   style,
 }) {
   const { colors, radius, spacing, typography } = useAppTheme();
@@ -42,7 +43,10 @@ export default function Button({
       {loading ? (
         <ActivityIndicator color={textColor} />
       ) : (
-        <Text style={[typography.h3, { color: textColor, textAlign: 'center' }]}>{title}</Text>
+        <View style={styles.content}>
+          {Icon ? <Icon size={18} color={textColor} style={{ marginRight: spacing.xs }} /> : null}
+          <Text style={[typography.button, { color: textColor, textAlign: 'center' }]}>{title}</Text>
+        </View>
       )}
     </Pressable>
   );
@@ -52,5 +56,9 @@ const styles = StyleSheet.create({
   base: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });

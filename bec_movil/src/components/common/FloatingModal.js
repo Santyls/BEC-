@@ -1,5 +1,5 @@
 import { Modal, View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 
 export default function FloatingModal({ visible, onClose, title, children, scroll = true }) {
@@ -23,7 +23,7 @@ export default function FloatingModal({ visible, onClose, title, children, scrol
               <View style={{ flex: 1 }} />
             )}
             <Pressable onPress={onClose} hitSlop={8}>
-              <Ionicons name="close" size={22} color={colors.textSecondary} />
+              <X size={22} color={colors.textSecondary} />
             </Pressable>
           </View>
           <Content style={{ marginTop: spacing.sm }}>{children}</Content>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, Text, Pressable, FlatList, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { ChevronDown, Check } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import FloatingModal from './FloatingModal';
 
@@ -29,7 +29,7 @@ export default function Select({ label, value, onSelect, options, placeholder = 
         <Text style={[typography.body, { color: value ? colors.text : colors.textSecondary, flex: 1 }]}>
           {value || placeholder}
         </Text>
-        <Ionicons name="chevron-down" size={18} color={colors.textSecondary} />
+        <ChevronDown size={18} color={colors.textSecondary} />
       </Pressable>
       {error ? (
         <Text style={[typography.tiny, { color: colors.danger, marginTop: spacing.xs }]}>{error}</Text>
@@ -48,10 +48,10 @@ export default function Select({ label, value, onSelect, options, placeholder = 
               }}
               style={[styles.option, { borderBottomColor: colors.divider }]}
             >
-              <Text style={[typography.body, { color: item === value ? colors.primary : colors.text }]}>
+              <Text style={[typography.body, { color: item === value ? colors.accent : colors.text }]}>
                 {item}
               </Text>
-              {item === value ? <Ionicons name="checkmark" size={18} color={colors.primary} /> : null}
+              {item === value ? <Check size={18} color={colors.accent} /> : null}
             </Pressable>
           )}
         />

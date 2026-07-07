@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Eye, EyeOff } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 
 export default function TextField({
@@ -48,11 +48,11 @@ export default function TextField({
         />
         {secureTextEntry ? (
           <Pressable onPress={() => setHidden((prev) => !prev)} hitSlop={8}>
-            <Ionicons
-              name={hidden ? 'eye-outline' : 'eye-off-outline'}
-              size={20}
-              color={colors.textSecondary}
-            />
+            {hidden ? (
+              <Eye size={20} color={colors.textSecondary} />
+            ) : (
+              <EyeOff size={20} color={colors.textSecondary} />
+            )}
           </Pressable>
         ) : (
           right

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
+import { Heart, Shirt, Box } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { donations, CATEGORIES } from '../../data/donations';
 import ScreenContainer from '../../components/common/ScreenContainer';
@@ -9,6 +10,22 @@ import EmptyState from '../../components/common/EmptyState';
 import FloatingModal from '../../components/common/FloatingModal';
 
 const FILTERS = ['Todas las donaciones', ...CATEGORIES];
+
+const CATEGORY_ICONS = {
+  Comida: Heart,
+  Ropa: Shirt,
+  Otro: Box,
+};
+
+function CategoryTag({ categoria, color, typography }) {
+  const Icon = CATEGORY_ICONS[categoria] ?? Box;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <Icon size={14} color={color} />
+      <Text style={[typography.button, { color, marginLeft: 4 }]}>{categoria}</Text>
+    </View>
+  );
+}
 
 export default function DonationsScreen() {
   const { colors, spacing, typography } = useAppTheme();
@@ -31,7 +48,7 @@ export default function DonationsScreen() {
       <View style={{ marginTop: spacing.md }}>
         {filtered.length === 0 ? (
           <EmptyState
-            icon="cube-outline"
+            icon={Box}
             title="Aún no has realizado donaciones"
             subtitle="No hay donaciones para el filtro seleccionado."
           />
@@ -40,9 +57,7 @@ export default function DonationsScreen() {
             <Pressable key={item.id} onPress={() => setSelected(item)}>
               <Card style={{ marginBottom: spacing.md }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                  <Text style={[typography.small, { color: colors.primary, fontWeight: '700' }]}>
-                    {item.categoria}
-                  </Text>
+                  <CategoryTag categoria={item.categoria} color={colors.accent} typography={typography} />
                   <Text style={[typography.tiny, { color: colors.textSecondary }]}>{item.fecha}</Text>
                 </View>
                 <Text style={[typography.h3, { color: colors.text, marginTop: 4 }]}>{item.objeto}</Text>
@@ -58,9 +73,9 @@ export default function DonationsScreen() {
       <FloatingModal visible={!!selected} onClose={() => setSelected(null)} title={selected?.objeto}>
         {selected ? (
           <View>
-            <Text style={[typography.small, { color: colors.primary, fontWeight: '700', marginBottom: spacing.sm }]}>
-              {selected.categoria}
-            </Text>
+            <View style={{ marginBottom: spacing.sm }}>
+              <CategoryTag categoria={selected.categoria} color={colors.accent} typography={typography} />
+            </View>
             <Text style={[typography.body, { color: colors.text, marginBottom: spacing.sm }]}>
               {selected.descripcion}
             </Text>

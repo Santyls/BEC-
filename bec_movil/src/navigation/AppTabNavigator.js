@@ -1,6 +1,6 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useIsFocused } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
+import { Home, User, Box, CalendarCheck } from 'lucide-react-native';
 import HomeScreen from '../screens/Home/HomeScreen';
 import ProfileScreen from '../screens/Profile/ProfileScreen';
 import DonationsScreen from '../screens/Donations/DonationsScreen';
@@ -10,10 +10,10 @@ import { useAppTheme } from '../theme/ThemeContext';
 const Tab = createBottomTabNavigator();
 
 const ICONS = {
-  Inicio: 'home',
-  Perfil: 'person',
-  Donaciones: 'gift',
-  Voluntariados: 'people',
+  Inicio: Home,
+  Perfil: User,
+  Donaciones: Box,
+  Voluntariados: CalendarCheck,
 };
 
 // Unmounts the screen (and any floating modal it owns) whenever the tab loses
@@ -31,7 +31,7 @@ const DonationsTab = unmountOnBlur(DonationsScreen);
 const VolunteeringTab = unmountOnBlur(VolunteeringScreen);
 
 export default function AppTabNavigator() {
-  const { colors } = useAppTheme();
+  const { colors, typography } = useAppTheme();
 
   return (
     <Tab.Navigator
@@ -40,10 +40,11 @@ export default function AppTabNavigator() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        tabBarIcon: ({ color, size, focused }) => (
-          <Ionicons name={`${ICONS[route.name]}${focused ? '' : '-outline'}`} size={size} color={color} />
-        ),
+        tabBarLabelStyle: { fontFamily: typography.button.fontFamily, fontSize: 11 },
+        tabBarIcon: ({ color, size, focused }) => {
+          const Icon = ICONS[route.name];
+          return <Icon size={size} color={color} strokeWidth={focused ? 2.4 : 2} />;
+        },
       })}
     >
       <Tab.Screen name="Inicio" component={HomeTab} />

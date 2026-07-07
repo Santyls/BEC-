@@ -1,6 +1,6 @@
 import { View, Text, ScrollView, Pressable, Alert, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Sun, Moon, LogOut, Box, CalendarCheck, CalendarClock } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { donations } from '../../data/donations';
@@ -32,10 +32,10 @@ export default function HomeScreen({ navigation }) {
         </View>
         <View style={styles.headerIcons}>
           <Pressable onPress={toggleScheme} hitSlop={8} style={{ marginRight: spacing.md }}>
-            <Ionicons name={isDark ? 'sunny-outline' : 'moon-outline'} size={22} color={colors.text} />
+            {isDark ? <Sun size={22} color={colors.text} /> : <Moon size={22} color={colors.text} />}
           </Pressable>
           <Pressable onPress={confirmLogout} hitSlop={8}>
-            <Ionicons name="log-out-outline" size={22} color={colors.text} />
+            <LogOut size={22} color={colors.text} />
           </Pressable>
         </View>
       </View>
@@ -48,7 +48,7 @@ export default function HomeScreen({ navigation }) {
         <View style={[styles.optionsRow, { gap: spacing.md, marginBottom: spacing.lg }]}>
           <Pressable style={styles.flex1} onPress={() => navigation.navigate('Donaciones')}>
             <Card>
-              <Ionicons name="gift-outline" size={26} color={colors.primary} />
+              <Box size={26} color={colors.primary} />
               <Text style={[typography.h3, { color: colors.text, marginTop: spacing.sm }]}>
                 Mis Donaciones
               </Text>
@@ -57,7 +57,7 @@ export default function HomeScreen({ navigation }) {
           </Pressable>
           <Pressable style={styles.flex1} onPress={() => navigation.navigate('Voluntariados')}>
             <Card>
-              <Ionicons name="people-outline" size={26} color={colors.primary} />
+              <CalendarCheck size={26} color={colors.primary} />
               <Text style={[typography.h3, { color: colors.text, marginTop: spacing.sm }]}>
                 Mis Voluntariados
               </Text>
@@ -67,14 +67,14 @@ export default function HomeScreen({ navigation }) {
         </View>
 
         <View style={[styles.optionsRow, { gap: spacing.md, marginBottom: spacing.lg }]}>
-          <StatBox icon="cube-outline" value={donationsCount} label="Donaciones realizadas" />
-          <StatBox icon="ribbon-outline" value={volunteeringAttended} label="Voluntariados acudidos" />
+          <StatBox icon={Box} value={donationsCount} label="Donaciones realizadas" />
+          <StatBox icon={CalendarClock} value={volunteeringAttended} label="Voluntariados acudidos" />
         </View>
 
         <Text style={[typography.h2, { color: colors.text, marginBottom: spacing.md }]}>Noticias BEC</Text>
         {news.map((item) => (
           <Card key={item.id} style={{ marginBottom: spacing.md }}>
-            <Text style={[typography.small, { color: colors.primary, fontWeight: '600' }]}>
+            <Text style={[typography.button, { color: colors.accent }]}>
               {item.fecha}
             </Text>
             <Text style={[typography.h3, { color: colors.text, marginTop: 2 }]}>{item.titulo}</Text>

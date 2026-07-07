@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View, Text, Alert } from 'react-native';
+import { User, UserCog, ShieldCheck, Save } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { isValidEmail, isEmpty } from '../../utils/validators';
@@ -82,9 +83,22 @@ export default function ProfileScreen() {
   };
 
   return (
-    <ScreenContainer title="Mi perfil">
+    <ScreenContainer
+      title="Mi perfil"
+      headerRight={
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <ShieldCheck size={16} color={colors.success} />
+          <Text style={[typography.small, { color: colors.success, marginLeft: 4 }]}>
+            Ciudadano verificado
+          </Text>
+        </View>
+      }
+    >
       <Card style={{ marginBottom: spacing.lg }}>
-        <Text style={[typography.h2, { color: colors.text, marginBottom: spacing.md }]}>Datos personales</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: spacing.md }}>
+          <User size={18} color={colors.text} />
+          <Text style={[typography.h2, { color: colors.text, marginLeft: spacing.xs }]}>Datos personales</Text>
+        </View>
         <TextField label="Nombre" value={personal.nombre} onChangeText={setPersonalField('nombre')} error={personalErrors.nombre} />
         <TextField
           label="Apellido paterno"
@@ -120,11 +134,14 @@ export default function ProfileScreen() {
           error={personalErrors.edad}
           keyboardType="number-pad"
         />
-        <Button title="Realizar cambios" onPress={handleSavePersonal} />
+        <Button title="Realizar cambios" icon={Save} onPress={handleSavePersonal} />
       </Card>
 
       <Card style={{ marginBottom: spacing.lg }}>
-        <Text style={[typography.h2, { color: colors.text, marginBottom: spacing.md }]}>Cuenta y acceso</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: spacing.md }}>
+          <UserCog size={18} color={colors.text} />
+          <Text style={[typography.h2, { color: colors.text, marginLeft: spacing.xs }]}>Cuenta y acceso</Text>
+        </View>
         <TextField
           label="Contraseña actual"
           value={passwordForm.actual}
@@ -146,7 +163,7 @@ export default function ProfileScreen() {
           error={passwordErrors.repetir}
           secureTextEntry
         />
-        <Button title="Actualizar contraseña" onPress={handleUpdatePassword} />
+        <Button title="Actualizar contraseña" icon={Save} onPress={handleUpdatePassword} />
       </Card>
 
       <Card>
@@ -189,7 +206,7 @@ export default function ProfileScreen() {
             />
           </View>
         </View>
-        <Button title="Guardar dirección" onPress={handleSaveAddress} />
+        <Button title="Guardar dirección" icon={Save} onPress={handleSaveAddress} />
       </Card>
     </ScreenContainer>
   );

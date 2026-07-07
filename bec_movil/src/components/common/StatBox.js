@@ -1,15 +1,14 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useAppTheme } from '../../theme/ThemeContext';
 import Card from './Card';
 
-export default function StatBox({ icon, value, label }) {
+export default function StatBox({ icon: Icon, value, label }) {
   const { colors, spacing, typography } = useAppTheme();
 
   return (
     <Card style={styles.card}>
       <View style={[styles.iconWrap, { backgroundColor: colors.surfaceAlt }]}>
-        <Ionicons name={icon} size={20} color={colors.primary} />
+        <Icon size={20} color={colors.accent} />
       </View>
       <Text style={[typography.h1, { color: colors.text, marginTop: spacing.xs }]}>{value}</Text>
       <Text style={[typography.small, { color: colors.textSecondary }]}>{label}</Text>
