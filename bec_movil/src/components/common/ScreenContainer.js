@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppTheme } from '../../theme/ThemeContext';
 
@@ -10,7 +10,10 @@ export default function ScreenContainer({ title, headerRight, children, scroll =
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
       {title ? (
         <View style={[styles.header, { paddingHorizontal: spacing.lg, paddingTop: spacing.sm }]}>
-          <Text style={[typography.h1, { color: colors.text }]}>{title}</Text>
+          <View style={styles.titleRow}>
+            <Image source={require('../../../assets/bec-logo.jpg')} style={[styles.logo, { marginRight: spacing.sm }]} />
+            <Text style={[typography.h1, { color: colors.text }]}>{title}</Text>
+          </View>
           {headerRight}
         </View>
       ) : null}
@@ -31,5 +34,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  logo: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
   },
 });

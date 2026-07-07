@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Pressable, KeyboardAvoidingView, Platform, Alert, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, Pressable, KeyboardAvoidingView, Platform, Alert, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Globe } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { isValidEmail, isEmpty } from '../../utils/validators';
@@ -44,10 +43,7 @@ export default function LoginScreen({ navigation }) {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.logoWrap}>
-            <View style={[styles.logoBadge, { backgroundColor: colors.primary }]}>
-              <Globe size={30} color={colors.textOnPrimary} />
-            </View>
-            <Text style={[typography.h2, { color: colors.primary, marginTop: spacing.xs }]}>BEC</Text>
+            <Image source={require('../../../assets/bec-logo.jpg')} style={styles.logo} resizeMode="cover" />
           </View>
 
           <Text style={[typography.h1, { color: colors.text, textAlign: 'center', marginTop: spacing.lg }]}>
@@ -124,12 +120,10 @@ const styles = StyleSheet.create({
   logoWrap: {
     alignItems: 'center',
   },
-  logoBadge: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
+  logo: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
   },
   footerRow: {
     alignItems: 'center',
