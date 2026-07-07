@@ -1,0 +1,35 @@
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAppTheme } from '../../theme/ThemeContext';
+
+export default function ScreenContainer({ title, headerRight, children, scroll = true }) {
+  const { colors, spacing, typography } = useAppTheme();
+  const Wrapper = scroll ? ScrollView : View;
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
+      {title ? (
+        <View style={[styles.header, { paddingHorizontal: spacing.lg, paddingTop: spacing.sm }]}>
+          <Text style={[typography.h1, { color: colors.text }]}>{title}</Text>
+          {headerRight}
+        </View>
+      ) : null}
+      <Wrapper
+        style={{ flex: 1 }}
+        contentContainerStyle={
+          scroll ? { padding: spacing.lg, paddingBottom: spacing.xl } : { flex: 1 }
+        }
+      >
+        {children}
+      </Wrapper>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+});
