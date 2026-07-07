@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bec_movil-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "bec_movil", "run", "web"],
+      "port": 8081
+    }
+  ]
+}
