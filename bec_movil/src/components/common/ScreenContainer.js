@@ -1,8 +1,8 @@
-import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppTheme } from '../../theme/ThemeContext';
 
-export default function ScreenContainer({ title, headerRight, children, scroll = true }) {
+export default function ScreenContainer({ title, headerRight, children, scroll = true, refreshControl }) {
   const { colors, spacing, typography } = useAppTheme();
   const Wrapper = scroll ? ScrollView : View;
 
@@ -17,14 +17,19 @@ export default function ScreenContainer({ title, headerRight, children, scroll =
           {headerRight}
         </View>
       ) : null}
-      <Wrapper
-        style={{ flex: 1 }}
-        contentContainerStyle={
-          scroll ? { padding: spacing.lg, paddingBottom: spacing.xl } : { flex: 1 }
-        }
-      >
-        {children}
-      </Wrapper>
+      {/* Sin esto, el teclado tapa los campos de abajo en formularios largos (Mi Perfil) —
+          iOS necesita 'padding' explícito; Android ya lo resuelve solo con windowSoftInputMode. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <Wrapper
+          style={{ flex: 1 }}
+          contentContainerStyle={
+            scroll ? { padding: spacing.lg, paddingBottom: spacing.xl } : { flex: 1 }
+          }
+          {...(scroll ? { refreshControl, keyboardShouldPersistTaps: 'handled' } : {})}
+        >
+          {children}
+        </Wrapper>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

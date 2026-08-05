@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Pressable, KeyboardAvoidingView, Platform, Alert, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ChevronLeft } from 'lucide-react-native';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { isValidEmail, isEmpty } from '../../utils/validators';
+import { mostrarMensaje } from '../../utils/alerts';
 import TextField from '../../components/common/TextField';
 import Button from '../../components/common/Button';
 import Checkbox from '../../components/common/Checkbox';
@@ -27,10 +29,11 @@ export default function RegisterScreen({ navigation }) {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [termsVisible, setTermsVisible] = useState(false);
+  const [cargando, setCargando] = useState(false);
 
   const setField = (field) => (text) => setForm((prev) => ({ ...prev, [field]: text }));
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const nextErrors = {};
     if (isEmpty(form.nombre)) nextErrors.nombre = 'El nombre es obligatorio.';
     if (isEmpty(form.apellidoPaterno)) nextErrors.apellidoPaterno = 'Campo obligatorio.';
@@ -47,21 +50,32 @@ export default function RegisterScreen({ navigation }) {
     setFormError('');
     if (Object.keys(nextErrors).length > 0) return;
 
-    const result = register({ ...form, aceptaTerminos });
+    setCargando(true);
+    const result = await register({ ...form, aceptaTerminos });
+    setCargando(false);
     if (!result.success) {
       setFormError(result.error);
       return;
     }
 
-    Alert.alert('Cuenta creada', 'Tu cuenta se registró correctamente. Ahora inicia sesión.', [
-      { text: 'OK', onPress: () => navigation.navigate('Login') },
-    ]);
+    mostrarMensaje('Cuenta creada', 'Tu cuenta se registró correctamente. Ahora inicia sesión.', () =>
+      navigation.navigate('Login')
+    );
   };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ padding: spacing.lg }} keyboardShouldPersistTaps="handled">
+          <Pressable
+            onPress={() => navigation.goBack()}
+            hitSlop={8}
+            style={{ flexDirection: 'row', alignItems: 'center', marginBottom: spacing.md }}
+          >
+            <ChevronLeft size={18} color={colors.accent} />
+            <Text style={[typography.button, { color: colors.accent }]}>Volver al inicio de sesión</Text>
+          </Pressable>
+
           <Text style={[typography.h1, { color: colors.text, marginBottom: spacing.xs }]}>Crear cuenta</Text>
           <Text style={[typography.body, { color: colors.textSecondary, marginBottom: spacing.lg }]}>
             Completa tus datos para unirte a la comunidad BEC.
@@ -132,7 +146,7 @@ export default function RegisterScreen({ navigation }) {
             </Text>
           ) : null}
 
-          <Button title="Registrarse" onPress={handleSubmit} />
+          <Button title="Registrarse" onPress={handleSubmit} loading={cargando} disabled={cargando} />
 
           <View style={styles.footerRow}>
             <Text style={[typography.small, { color: colors.textSecondary }]}>¿Ya tienes cuenta? </Text>

@@ -17,10 +17,14 @@ export default function Button({
       ? colors.primary
       : variant === 'danger'
       ? colors.danger
+      : variant === 'outline'
+      ? `${colors.accent}1F` // relleno tenue: sin esto el botón se pierde contra el fondo, tanto claro como oscuro
       : 'transparent';
 
-  const borderColor = variant === 'outline' ? colors.primary : 'transparent';
-  const textColor = variant === 'outline' || variant === 'text' ? colors.primary : colors.textOnPrimary;
+  // colors.accent (a diferencia de colors.primary) ya está calibrado distinto por tema:
+  // más oscuro/saturado en claro, más brillante en oscuro — por eso da mejor contraste aquí.
+  const borderColor = variant === 'outline' ? colors.accent : 'transparent';
+  const textColor = variant === 'outline' || variant === 'text' ? colors.accent : colors.textOnPrimary;
 
   return (
     <Pressable

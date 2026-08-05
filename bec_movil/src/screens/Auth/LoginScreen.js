@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, Image, ScrollView, Pressable, KeyboardAvoidingView, Platform, Alert, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, Pressable, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -15,8 +15,10 @@ export default function LoginScreen({ navigation }) {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
+  const [cargando, setCargando] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    // Capa 1: validación local, antes de gastar red.
     const nextErrors = {};
     if (isEmpty(correo)) nextErrors.correo = 'El correo es obligatorio.';
     else if (!isValidEmail(correo)) nextErrors.correo = 'Ingresa un correo electrónico válido.';
@@ -26,7 +28,9 @@ export default function LoginScreen({ navigation }) {
     setFormError('');
     if (Object.keys(nextErrors).length > 0) return;
 
-    const result = login(correo, password);
+    setCargando(true);
+    const result = await login(correo, password);
+    setCargando(false);
     if (!result.success) {
       setFormError(result.error);
     }
@@ -79,9 +83,7 @@ export default function LoginScreen({ navigation }) {
 
           <Pressable
             style={{ alignSelf: 'flex-end', marginBottom: spacing.md }}
-            onPress={() =>
-              Alert.alert('Recuperar contraseña', 'Esta función estará disponible próximamente.')
-            }
+            onPress={() => navigation.navigate('ForgotPassword')}
           >
             <Text style={[typography.button, { color: colors.accent }]}>
               ¿Olvidaste tu contraseña?
@@ -94,7 +96,7 @@ export default function LoginScreen({ navigation }) {
             </Text>
           ) : null}
 
-          <Button title="Iniciar sesión" onPress={handleSubmit} />
+          <Button title="Iniciar sesión" onPress={handleSubmit} loading={cargando} disabled={cargando} />
 
           <View style={[styles.footerRow, { marginTop: spacing.lg }]}>
             <Text style={[typography.small, { color: colors.textSecondary, textAlign: 'center' }]}>
@@ -121,9 +123,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
+    width: 140,
+    height: 140,
+    borderRadius: 70,
   },
   footerRow: {
     alignItems: 'center',

@@ -1,0 +1,8 @@
+# Configuración local de herramientas de desarrollo (no es parte del proyecto).
+.claude/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

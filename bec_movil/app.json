@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "bec_movil",
+    "name": "BEC Móvil",
     "slug": "bec_movil",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/bec-icon-1024.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/bec-splash-1024.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -16,17 +16,34 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.blueearthcoders.becmovil",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/bec-adaptive-icon-1024.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-font"
-    ]
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite a BEC acceder a tus fotos para elegir una foto de perfil.",
+          "cameraPermission": "Permite a BEC usar la cámara para tomar tu foto de perfil."
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "362bb14f-927b-4c33-ba17-65725560f166"
+      }
+    }
   }
 }
